@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdoGym | Registro</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #ff7b00, #6b3e00);
+            color: white;
+            padding: 40px;
+        }
+
+        .container {
+            background: #8b4513;
+            padding: 30px;
+            border-radius: 10px;
+            width: 400px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #ff7b00;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ff9500;
+        }
+
+        .error {
+            color: yellow;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Registro EdoGym</h2>
+
+        <form id="registerForm">
+
+            <input type="text" id="name" placeholder="Nombre completo">
+            <input type="email" id="email" placeholder="Correo">
+            <input type="password" id="pass" placeholder="Contraseña">
+            <input type="number" id="age" placeholder="Edad">
+            <input type="number" id="weight" placeholder="Peso">
+
+            <select id="goal">
+                <option value="">Objetivo</option>
+                <option>Bajar peso</option>
+                <option>Ganar músculo</option>
+                <option>Resistencia</option>
+            </select>
+
+            <input type="text" id="card" placeholder="Número de tarjeta">
+
+            <div class="error" id="error"></div>
+
+            <button type="submit">Registrarme</button>
+
+        </form>
+    </div>
+
+    <script>
+
+        const form = document.getElementById("registerForm");
+        const errorDiv = document.getElementById("error");
+
+        form.addEventListener("submit", function (event) {
+
+            event.preventDefault(); 
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const pass = document.getElementById("pass").value.trim();
+            const card = document.getElementById("card").value.trim();
+
+            if (name === "" || email === "" || pass === "" || card === "") {
+                errorDiv.innerText = "Hay un error en el formulario";
+            } else {
+                errorDiv.innerText = "";
+                alert("Registro exitoso");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

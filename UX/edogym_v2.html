@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EdoGym - Registro</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-image:url("https://paraleloestudio.com/wp-content/uploads/gimnasio-moderno.jpg");
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+    position:relative;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+    z-index:0;
+}
+
+.container{
+    position:relative;
+    z-index:1;
+    width:420px;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 8px 32px rgba(0,0,0,0.6);
+    color:white;
+    animation:fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#ff8c00;
+}
+
+.progress-container{
+    height:12px;
+    width:100%;
+    background:rgba(255,255,255,0.2);
+    border-radius:20px;
+    margin-bottom:25px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:50%;
+    background:linear-gradient(90deg,#ff7b00,#ffb347);
+    border-radius:20px;
+    transition:width 0.5s ease-in-out;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:14px;
+}
+
+input::placeholder{
+    color:#ddd;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(90deg,#ff7b00,#ff4500);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 10px #ff7b00;
+}
+
+.error{
+    font-size:13px;
+    color:#ffd700;
+    height:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Registro EdoGym</h2>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div id="step1">
+        <input type="text" id="name" placeholder="Nombre completo">
+        <div class="error" id="nameError"></div>
+
+        <input type="email" id="email" placeholder="Correo electrónico">
+        <div class="error" id="emailError"></div>
+
+        <input type="password" id="pass" placeholder="Contraseña (mínimo 6 caracteres)">
+        <div class="error" id="passError"></div>
+
+        <button onclick="nextStep()">Continuar</button>
+    </div>
+
+    <div id="step2" style="display:none;">
+        <input type="number" id="age" placeholder="Edad">
+        <input type="number" id="weight" placeholder="Peso (kg)">
+        <select id="goal">
+            <option value="">Selecciona tu objetivo</option>
+            <option>Bajar peso</option>
+            <option>Ganar músculo</option>
+            <option>Resistencia</option>
+        </select>
+
+        <button onclick="finish()">Finalizar Registro</button>
+    </div>
+
+</div>
+
+<script>
+
+const progressBar = document.getElementById("progressBar");
+
+function nextStep(){
+
+    let valid = true;
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const pass = document.getElementById("pass").value.trim();
+
+    if(name === ""){
+        document.getElementById("nameError").innerText = "El nombre es obligatorio";
+        valid = false;
+    } else {
+        document.getElementById("nameError").innerText = "";
+    }
+
+    if(!email.includes("@")){
+        document.getElementById("emailError").innerText = "Correo inválido";
+        valid = false;
+    } else {
+        document.getElementById("emailError").innerText = "";
+    }
+
+    if(pass.length < 6){
+        document.getElementById("passError").innerText = "Debe tener al menos 6 caracteres";
+        valid = false;
+    } else {
+        document.getElementById("passError").innerText = "";
+    }
+
+    if(valid){
+        document.getElementById("step1").style.display = "none";
+        document.getElementById("step2").style.display = "block";
+        progressBar.style.width = "100%";
+    }
+}
+
+function finish(){
+    alert("🎉 Registro exitoso en EdoGym");
+}
+
+</script>
+
+</body>
+</html>
